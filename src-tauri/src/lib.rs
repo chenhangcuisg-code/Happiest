@@ -3,6 +3,8 @@ mod experiments;
 mod tailscale;
 #[cfg(target_os = "macos")]
 mod overleaf;
+#[cfg(target_os = "macos")]
+mod open_remote;
 mod agent_usage;
 #[cfg(target_os = "android")]
 mod android_back;
@@ -1516,6 +1518,10 @@ pub fn run() {
             probe_machine,
             list_sessions,
             open_web_link,
+            #[cfg(target_os = "macos")]
+            open_remote::open_remote_devices,
+            #[cfg(target_os = "macos")]
+            open_remote::open_remote_connect,
             #[cfg(target_os = "macos")]
             dia_browser::dia_browser_status,
             #[cfg(target_os = "macos")]

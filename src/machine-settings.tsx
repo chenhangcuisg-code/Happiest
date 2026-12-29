@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { Bell, BellOff, ChevronRight, Info, LayoutGrid, LoaderCircle, Plus, RefreshCw, Server, Terminal as TerminalIcon } from "lucide-react";
 import { MachineGroupCreator } from "./machine-group-settings";
+import { OpenRemote } from "./open-remote";
 import { machineStateLabels } from "./machine-state";
 import { endpointId, machineAddress, machineName, type Profile } from "./machines";
 import type { NearbyMac } from "./nearby-macs";
@@ -35,6 +36,7 @@ export function MachineSettings({ topLevelMachines, nearbyCandidates, connectedI
       <div className="settings-heading">
         <h3 id="machines-title">{uiText("机器", "Machines")}</h3>
         <span className="settings-heading-actions">
+          <OpenRemote />
           <button type="button" className="icon-button" aria-label={uiText("机器概览", "Machine overview")} title={uiText("机器概览", "Machine overview")}
             disabled={topLevelMachines.length === 0} onClick={openFleet}><LayoutGrid aria-hidden="true" /></button>
           <MachineGroupCreator profiles={topLevelMachines} create={createGroup} />

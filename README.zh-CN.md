@@ -21,6 +21,14 @@
 | **Space 工作空间** | 自定义名称、配色和外观，组织会话、Tied 组与网页，流畅切换工作。 |
 | **手机电脑同步** | Mac 与 Android 扫码配对，同步工作空间和会话记录，从手机接回终端。 |
 
+## OpenRemote 远程桌面（macOS）
+
+1. 将[官方 OpenRemote v0.5.0](https://github.com/pepedd864/open-remote-releases/releases/tag/v0.5.0) 安装到这台 Mac 的「应用程序」目录，启动客户端。通过 OpenRemote 登录或在局域网配对远端电脑。
+2. 打开 Happiest 的 **设置 → 机器 → OpenRemote**，刷新列表，核对目标电脑的名称和设备 ID。列表来自 OpenRemote，与 SSH 机器列表独立。
+3. 选择在线电脑，点击 **仅查看** 或 **远程控制**。在 OpenRemote 窗口检查连接、处理授权或断开。发送请求后如遇超时，先检查客户端的会话状态。
+
+此功能使用已运行的客户端自带的命令行工具。配对和账户由 OpenRemote 管理。要检出固定版本的[OpenRemote](https://github.com/pepedd864/open-remote/tree/v0.5.0)源码，运行 `git submodule update --init --depth 1 third_party/open-remote`。OpenRemote · Copyright (c) 2026 pepedd864 · [GPL-3.0-only](https://github.com/pepedd864/open-remote/blob/v0.5.0/LICENSE) · [NOTICE](https://github.com/pepedd864/open-remote/blob/v0.5.0/NOTICE)。
+
 ## Tied：打通 Agent、项目与机器
 
 一个团队里，Claude Code 可以负责审查，Codex 负责编码，Antigravity 负责研究。它们保留各自的原生 CLI，通过同一种任务交接方式协作。

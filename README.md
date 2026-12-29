@@ -21,6 +21,14 @@ Shape your workspace with Spaces and plugins for browsing, papers, and plans. Wh
 | **Spaces you can make your own** | Customize names, colors, and appearance; organize sessions, teams, and pages; move smoothly between tasks. |
 | **Phone and desktop sync** | Pair Mac and Android by QR code, sync workspace and session records, and resume terminals from your phone. |
 
+## OpenRemote desktop (macOS)
+
+1. Install [OpenRemote v0.5.0](https://github.com/pepedd864/open-remote-releases/releases/tag/v0.5.0) in Applications on this Mac and start the app. Sign in or pair the remote computer over LAN in OpenRemote.
+2. In Happiest, open **Settings → Machines → OpenRemote**. Refresh and verify the computer name and device ID. This list comes from OpenRemote independently of SSH profiles.
+3. Pick an online computer and choose **View only** or **Control**. Review permissions, check progress and disconnect in the OpenRemote window. Check the session there before retrying after a timeout.
+
+Happiest uses the running client's bundled CLI. OpenRemote manages accounts and pairing. To check out the pinned [OpenRemote](https://github.com/pepedd864/open-remote/tree/v0.5.0) source, run `git submodule update --init --depth 1 third_party/open-remote`. OpenRemote · Copyright (c) 2026 pepedd864 · [GPL-3.0-only](https://github.com/pepedd864/open-remote/blob/v0.5.0/LICENSE) · [NOTICE](https://github.com/pepedd864/open-remote/blob/v0.5.0/NOTICE).
+
 ## Tied: connect agents, projects, and machines
 
 Let Claude Code review, Codex implement, and Antigravity research. Each keeps its native CLI and uses the same task handoff format to collaborate.

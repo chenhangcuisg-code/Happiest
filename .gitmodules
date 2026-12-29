@@ -1,0 +1,4 @@
+[submodule "third_party/open-remote"]
+	shallow = true
+	path = third_party/open-remote
+	url = https://github.com/pepedd864/open-remote.git

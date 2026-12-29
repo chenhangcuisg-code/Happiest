@@ -1,5 +1,10 @@
 # Happiest
 
+## Fork development
+
+- This fork accepts new features and fixes. Commit on feature branches and push them to `chenhangcuisg-code/Happiest` (origin). Git Sync is optional. Use `Xiaohao-Liu/Happiest` (upstream) for fetching only.
+- Merge into main, tag or publish a release only when requested. Keep credentials, signing material and local machine data out of Git.
+
 ## Development checks
 
 - Keep unit tests for behavior that can fail silently with costly consequences, including parsers, security boundaries, persistence, migrations, concurrency, state machines and cross-platform paths. Test the real entry point with fixed expected outcomes and verify the test fails without the fix. Check UI changes with screenshots or a few critical end-to-end flows.
@@ -20,6 +25,6 @@ Run relevant checks after each change. Group related work (for example sidebar p
 1. Build the Mac debug app with `npm run tauri -- build --debug --bundles app`. Ad-hoc sign and verify `src-tauri/target/debug/bundle/macos/Happiest.app` with `codesign`, then archive that copy for Git Sync. On the user's Mac, also run `npm run mac:local` when the personal signing identity is configured. It signs a separate copy outside the repository. Keep the personally signed app out of release archives.
 2. Build the universal Android ARM64 debug APK with `node scripts/android-build.mjs`. There is one APK for phones and tablets; the layout is chosen at runtime. Verify its version, package ID (`dev.happiest.prototype`), and signature. Keep the existing Android signing key for upgrades.
 3. Link the verified Mac app and the APK in the completion message. The APK is `dist-mobile/Happiest-Android-arm64.apk`. If a build fails, identify the failed platform and report the build error.
-4. Record each packaged version locally: add an entry at the top of `RELEASES.md` with the version, date, a short summary of the changes, the checks run, and the artifact paths. Do not run `git commit`, `git tag`, `git push`, or `gh release`; the user syncs to GitHub centrally through the Git Sync session.
+4. Record each packaged version locally: add an entry at the top of `RELEASES.md` with the version, date, a short summary of the changes, the checks run, and the artifact paths. Follow the fork development rules above for publication.
 
 After a successful Mac or Android build, `scripts/prune-build-cache.mjs` keeps the newest three Happiest cache entries per category and the latest five release archives. Cleanup is skipped while Cargo or rustc is using the target directory.
