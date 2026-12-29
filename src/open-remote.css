@@ -1,0 +1,31 @@
+.open-remote {
+  display: grid;
+  gap: 12px;
+  padding: 16px;
+  overflow-wrap: anywhere;
+}
+.open-remote p, .open-remote small { margin: 0; font-size: 12px; color: var(--muted); }
+.open-remote [role="status"] { color: var(--accent); }
+.open-remote-list {
+  display: grid;
+  gap: 6px;
+  max-height: 42vh;
+  overflow-y: auto;
+  padding: 3px;
+}
+.open-remote-list > button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 10px;
+  text-align: start;
+  white-space: normal;
+}
+.open-remote-list > button[aria-pressed="true"] {
+  background: var(--selected-bg);
+  border-color: var(--accent);
+}
+.open-remote-list span { display: grid; gap: 2px; }
+.open-remote-list button:enabled > small { color: var(--online); }
+.open-remote-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.open-remote-actions button { flex: 1; }

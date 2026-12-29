@@ -1,5 +1,12 @@
 # Happiest 软件开发文档
 
+## OpenRemote 远程桌面
+
+- 2026-12-29，macOS arm64，OpenRemote v0.5.0（125）。核对官方 zip 的 SHA-256 和 `SOURCE_COMMIT.txt`，在临时 HOME、独立 PTY 中运行包内的 `open-remote`。用 `OPENREMOTE_CTL_FILE` 指向临时目录的回环模拟服务，仅使用测试令牌和虚拟设备。
+- `ctl devices -json` 返回设备数组。`ctl connect fixture-1 -view -nowait -json` 发出 `view=true, wait=false`，去掉 `-view` 后为 `view=false, wait=false`。两种模式都只确认 `device` 和 `phase=starting`。模拟服务未建立真实桌面会话。
+- 在仓库根目录运行 `cargo test --manifest-path src-tauri/Cargo.toml --locked --lib open_remote::tests`。覆盖设备 ID 校验、本机、离线、忙碌、禁止控制、异常结果和两种请求模式。临时副本移除可用性判断后，回归测试失败。
+- `npm run build`、`npm run check:overflow` 通过。另用无头 Chromium 和模拟 Tauri 响应在 375px 和 1050px 验证缺少客户端、刷新、不可用设备、长名称、重复点击、仅查看、远控和过期设备。
+
 ## Room 附件回归
 
 - 运行 `python3 scripts/test-tied-room.py`。在临时 HOME 下使用实际 exchange、Room 用户操作和 Agent CLI，检查同名并发、权限、路径、唤醒、重试及归档后登记。
